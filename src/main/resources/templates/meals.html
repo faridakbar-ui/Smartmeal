@@ -1,0 +1,24 @@
+
+<!DOCTYPE html>
+<html lang="sv" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>SmartMeal</title>
+</head>
+<body>
+
+<h1>SmartMeal</h1>
+<h2>Mina maträtter</h2>
+
+<a href="/meals/new">Lägg till maträtt</a>
+
+<ul>
+    <li th:each="meal : ${meals}">
+        <strong th:text="${meal.name}"></strong>
+        <span th:text="${meal.description}"></span>
+        <a th:href="@{/meals/delete/{id}(id=${meal.id})}">Ta bort</a>
+    </li>
+</ul>
+
+</body>
+</html>
