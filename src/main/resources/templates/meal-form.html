@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html lang="sv" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lägg till maträtt - SmartMeal</title>
+</head>
+<body>
+
+<h1>Lägg till maträtt</h1>
+
+<form action="/meals" method="post" th:object="${meal}">
+
+    <label>Namn på maträtt:</label>
+    <input type="text" th:field="*{name}" required>
+
+    <br><br>
+
+    <label>Beskrivning:</label>
+    <input type="text" th:field="*{description}">
+
+    <br><br>
+
+    <label>Favorit:</label>
+    <input type="checkbox" th:field="*{favorite}">
+
+    <br><br>
+
+    <button type="submit">Spara maträtt</button>
+
+</form>
+
+<a href="/meals">Tillbaka</a>
+
+</body>
+</html>
