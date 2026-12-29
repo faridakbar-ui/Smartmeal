@@ -1,0 +1,27 @@
+
+<!DOCTYPE html>
+<html lang="sv" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Ingredienser - SmartMeal</title>
+</head>
+<body>
+
+<h1>SmartMeal</h1>
+<h2>Mina ingredienser</h2>
+
+<a href="/ingredients/new">Lägg till ingrediens</a>
+
+<ul>
+    <li th:each="ingredient : ${ingredients}">
+        <strong th:text="${ingredient.name}"></strong>
+        <span th:text="${ingredient.quantity}"></span>
+        <span th:text="${ingredient.price + ' kr'}"></span>
+        <a th:href="@{/ingredients/delete/{id}(id=${ingredient.id})}">Ta bort</a>
+    </li>
+</ul>
+
+<a href="/meals">Tillbaka till maträtter</a>
+
+</body>
+</html>
