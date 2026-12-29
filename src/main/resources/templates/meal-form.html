@@ -26,6 +26,18 @@
 
     <br><br>
 
+    <label>Välj ingredienser:</label>
+
+    <div th:each="ingredient : ${ingredients}">
+        <input type="checkbox"
+               name="ingredients"
+               th:value="${ingredient.id}">
+        <span th:text="${ingredient.name}"></span>
+        <span th:text="${ingredient.price + ' kr'}"></span>
+    </div>
+
+    <br>
+
     <button type="submit">Spara maträtt</button>
 
 </form>

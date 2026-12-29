@@ -1,10 +1,9 @@
 
 package com.example.smartmeal.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 public class Meal {
@@ -16,6 +15,9 @@ public class Meal {
     private String name;
     private String description;
     private boolean favorite;
+
+    @ManyToMany
+    private List<Ingredient> ingredients = new ArrayList<>();
 
     public Meal() {
     }
@@ -46,5 +48,13 @@ public class Meal {
 
     public void setFavorite(boolean favorite) {
         this.favorite = favorite;
+    }
+
+    public List<Ingredient> getIngredients() {
+        return ingredients;
+    }
+
+    public void setIngredients(List<Ingredient> ingredients) {
+        this.ingredients = ingredients;
     }
 }
